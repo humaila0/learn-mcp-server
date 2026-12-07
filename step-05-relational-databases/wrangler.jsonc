@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "alias": {
+    "zod/v4": "zod"
+  },
+  // No KV: step 05 replaced the notes feature (steps 2-4) with Neon sales
+  // data, so the notes namespace and its NOTES binding are gone entirely.
+  "d1_databases": [
+    {
+      // Auth data only: users, sessions and OAuth clients (see README).
+      // Created for this step with `npx wrangler d1 create learn-mcp-step-05-auth`.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-05-auth",
+      "database_id": "5fdfac2d-c851-4a29-93a6-40ae6f24b64f",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

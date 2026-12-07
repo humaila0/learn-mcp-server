@@ -1,0 +1,42 @@
+{
+  "name": "learn-mcp-step-05",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Relational databases and normal forms with Neon for the CCDV-F Bootcamp, Step 05.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "typecheck": "wrangler types && tsc",
+    "deploy": "wrangler deploy",
+    "db:ping": "node scripts/ping-db.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:anomalies": "node scripts/demo-anomalies.mjs",
+    "db:seed": "node scripts/seed-my-org.mjs",
+    "db:verify": "node scripts/verify-3nf.mjs"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.29",
+    "@better-auth/drizzle-adapter": "^1.7.29",
+    "@better-auth/mcp": "^1.7.29",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.2",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "24.19.4",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.170.0"
+  }
+}
