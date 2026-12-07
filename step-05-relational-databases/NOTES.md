@@ -195,8 +195,8 @@ erDiagram
     }
     order_items {
         text org_id PK "company id; leads every key"
-        uuid order_id PK FK "UNIQUE per (org_id, order_id, product_id)"
-        uuid product_id PK FK "org_id repeats in both FKs"
+        uuid order_id FK "PK + FK; UNIQUE per (org_id, order_id, product_id)"
+        uuid product_id FK "PK + FK; org_id repeats in both FKs"
         integer quantity "CHECK > 0"
         numeric unit_price "charged price, copied on purpose"
     }
@@ -219,11 +219,10 @@ Tested with a throwaway org: 4 / 11 / 9 / 140 / 147 rows copied, a second run
 duplicated nothing, and the throwaway rows were then deleted — `demo-org` is the
 only company on `step-05-dev`.
 
-**Practice:** _(answer the ten questions in the README first, then record your
-letters here, for example `Practice: 1 B, 2 D, 3 A, …`)_
-
 ## Reflection
 
-_Write these three lines in your own words at the end of the step: what you learned,
-what was hard and how you got past it, and what you will learn next on your own
-(see [Take charge of your own learning](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect))._
+- **What I learned:** I learned database normalization (1NF, 2NF and 3NF), how to prevent data anomalies, and how to connect a Neon PostgreSQL database with a Cloudflare MCP server using organization-based data isolation.
+
+- **What was hard and how I got past it:** I faced issues with database connectivity, migrations, OAuth integration and displaying query results properly in Claude and ChatGPT. I debugged them step by step, checked logs, updated the implementation and verified fixes through automated tests.
+
+- **What I will learn next:** I want to explore Cloudflare Hyperdrive, PostgreSQL query optimization and more advanced MCP server features.
