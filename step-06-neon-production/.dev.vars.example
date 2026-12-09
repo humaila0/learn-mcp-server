@@ -1,0 +1,9 @@
+BETTER_AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
+# Owner connection for local migration scripts only; never use it in the Worker.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
+# Connector role on step-06-dev. The Worker never reads this directly: it is
+# the source for the HYPERDRIVE binding's local connection string, which
+# scripts/dev.mjs (npm run dev) and vitest.config.ts (npm test) export as
+# CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE. In production the
+# Hyperdrive config itself holds the credentials for the step-06 branch.
+CONNECTOR_DATABASE_URL=postgresql://CONNECTOR_ROLE:PASSWORD@HOST/DATABASE?sslmode=require
